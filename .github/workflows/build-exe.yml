@@ -1,1 +1,20 @@
+name: Build Red Box Run EXE
+on: [push, workflow_dispatch]
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --upgrade pip
+          pip install pygame-ce numpy pyinstaller
+      - run: pyinstaller --clean --noconfirm Red_Box_Run.spec
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Red_Box_Run_Windows_EXE
+          path: dist/Red_Box_Run.exe
+          if-no-files-found: error
 
